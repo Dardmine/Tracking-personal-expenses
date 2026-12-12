@@ -1,0 +1,23 @@
+{{define "layout_edit"}}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Учёт трат</h1>
+            <nav>
+                <a href="/expenses">Список</a>
+                <a href="/stats">Статистика</a>
+                <a href="/logout" style="color: #e74c3c;">Выйти</a>
+            </nav>
+        </header>
+        <main>{{template "edit_content" .}}</main>
+    </div>
+</body>
+</html>
+{{end}}

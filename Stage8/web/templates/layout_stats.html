@@ -1,0 +1,25 @@
+{{define "layout_stats"}}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Статистика</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Учёт трат</h1>
+            <nav>
+                <a href="/expenses">Список</a>
+                <a href="/stats" style="color: #333; font-weight: bold;">Статистика</a>
+                <a href="/logout" style="color: #e74c3c;">Выйти</a>
+            </nav>
+        </header>
+        <main>{{template "stats_content" .}}</main>
+    </div>
+    <script src="/static/stats.js"></script>
+</body>
+</html>
+{{end}}

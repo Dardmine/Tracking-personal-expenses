@@ -1,0 +1,37 @@
+{{define "stats_content"}}
+<h2>Статистика расходов</h2>
+
+<div class="flex-row" style="margin-bottom: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
+    <div class="form-group" style="margin-bottom: 0;">
+        <label>Период с</label>
+        <input type="date" id="from" name="from">
+    </div>
+    <div class="form-group" style="margin-bottom: 0;">
+        <label>по</label>
+        <input type="date" id="to" name="to">
+    </div>
+    <button type="button" id="applyPeriod" class="btn" style="height: 42px;">Применить период</button>
+
+    <div class="form-group" style="margin-bottom: 0; margin-left: auto;">
+        <label>Год (для месяцев)</label>
+        <select id="year" style="width: 150px;">
+            {{range .Years}}
+                <option value="{{.}}" {{if eq . $.SelectedYear}}selected{{end}}>{{.}}</option>
+            {{else}}
+                <option value="">Нет данных</option>
+            {{end}}
+        </select>
+    </div>
+</div>
+
+<div style="display: flex; gap: 30px; flex-wrap: wrap; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+    <div style="flex: 1; min-width: 300px;">
+        <h3 style="text-align: center; margin-bottom: 15px;">По категориям</h3>
+        <canvas id="catChart"></canvas>
+    </div>
+    <div style="flex: 1; min-width: 300px;">
+        <h3 style="text-align: center; margin-bottom: 15px;">По месяцам</h3>
+        <canvas id="monthChart"></canvas>
+    </div>
+</div>
+{{end}}

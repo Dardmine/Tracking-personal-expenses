@@ -1,0 +1,20 @@
+{{define "layout_register"}}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация — Учёт трат</title>
+    <!-- Подключаем общий файл стилей -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Шапка страницы -->
+        <h1 style="color: #2c3e50; margin-bottom: 10px;">Создать аккаунт</h1>
+        <p style="color: #777; margin-bottom: 30px;">Начните отслеживать свои расходы прямо сейчас</p>
+        
+        <main>{{template "register_content" .}}</main>
+    </div>
+</body>
+</html>
+{{end}}

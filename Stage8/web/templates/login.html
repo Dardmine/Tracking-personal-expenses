@@ -1,0 +1,30 @@
+{{define "login_content"}}
+<!-- Блок вывода ошибки авторизации -->
+{{if .Error}}
+<div class="alert-error" style="margin-bottom: 20px;">
+    {{.Error}}
+</div>
+{{end}}
+
+<form method="POST" action="/login">
+    <div class="form-group">
+        <label>Email</label>
+        <!-- value="{{.Email}}" сохраняет введенный email при ошибке -->
+        <input type="email" name="email" value="{{.Email}}" placeholder="you@example.com" required autofocus>
+    </div>
+    
+    <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+    </div>
+    
+    <button type="submit" class="btn" style="width: 100%; margin-top: 10px; padding: 12px; font-size: 16px;">
+        Войти
+    </button>
+</form>
+
+<div style="margin-top: 20px; font-size: 14px;">
+    <span style="color: #777;">Нет аккаунта?</span> 
+    <a href="/register" style="color: #3498db; text-decoration: none; font-weight: 500;">Зарегистрироваться</a>
+</div>
+{{end}}

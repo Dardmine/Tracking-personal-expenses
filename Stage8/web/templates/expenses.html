@@ -1,0 +1,92 @@
+{{define "expenses_content"}}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Список трат</h2>
+    <a href="/export/csv" class="btn btn-success">📥 Скачать CSV</a>
+</div>
+
+{{if .Error}}
+<div class="alert-error">
+    <strong>Ошибка:</strong> {{.Error}}
+</div>
+{{end}}
+
+<!-- Фильтры -->
+<form method="GET" action="/expenses" style="display: flex; gap: 15px; align-items: flex-end; background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+    <div class="form-group" style="margin-bottom: 0; flex: 1;">
+        <label>Категория</label>
+        <select name="category_id">
+            <option value="">Все</option>
+            {{range .Categories}}
+                <option value="{{.ID}}" {{if eq .ID $.Selected}}selected{{end}}>{{.Name}}</option>
+            {{end}}
+        </select>
+    </div>
+    <div class="form-group" style="margin-bottom: 0;">
+        <label>С даты</label>
+        <input type="date" name="from" value="{{.From}}">
+    </div>
+    <div class="form-group" style="margin-bottom: 0;">
+        <label>По дату</label>
+        <input type="date" name="to" value="{{.To}}">
+    </div>
+    <button type="submit" class="btn">Фильтр</button>
+    <a href="/expenses" class="btn" style="background: #95a5a6;">Сброс</a>
+</form>
+
+<!-- Таблица -->
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Сумма</th>
+        <th>Категория</th>
+        <th>Описание</th>
+        <th>Дата</th>
+        <th style="text-align: right;">Действия</th>
+    </tr>
+    {{range .Items}}
+    <tr>
+        <td>{{.ID}}</td>
+        <td><strong>{{.Amount}} ₽</strong></td>
+        <td>{{.CategoryName}}</td>
+        <td>{{.Description}}</td>
+        <td>{{.Date}}</td>
+        <td style="text-align: right;">
+            <a href="/expenses/edit?id={{.ID}}" style="text-decoration: none; font-size: 18px;" title="Редактировать">✏️</a>
+            <a href="/expenses/delete?id={{.ID}}" onclick="return confirm('Удалить трату?')" style="text-decoration: none; font-size: 18px; margin-left: 10px;" title="Удалить">🗑️</a>
+        </td>
+    </tr>
+    {{else}}
+    <tr>
+        <td colspan="6" style="text-align:center; color: #777; padding: 20px;">У вас пока нет трат</td>
+    </tr>
+    {{end}}
+</table>
+
+<!-- Форма добавления -->
+<div style="background: #f9f9f9; padding: 20px; border-radius: 8px;">
+    <h3 style="margin-bottom: 15px;">Добавить новую трату</h3>
+    <form method="POST" action="/expenses/add" class="flex-row">
+        <div class="form-group" style="margin-bottom: 0; flex: 1;">
+            <label>Сумма</label>
+            <input type="number" step="0.01" name="amount" value="{{.Form.amount}}" placeholder="0.00" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 0; flex: 2;">
+            <label>Описание</label>
+            <input type="text" name="description" value="{{.Form.description}}" placeholder="На что потратили?" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 0; flex: 1;">
+            <label>Дата</label>
+            <input type="date" name="date" value="{{.Form.date}}" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 0; flex: 1;">
+            <label>Категория</label>
+            <select name="category_id">
+                {{range .Categories}}
+                    <option value="{{.ID}}" {{if eq (index $.Form "category_id") (printf "%d" .ID)}}selected{{end}}>{{.Name}}</option>
+                {{end}}
+            </select>
+        </div>
+        <button type="submit" class="btn" style="height: 42px;">Добавить</button>
+    </form>
+</div>
+{{end}}
